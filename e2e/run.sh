@@ -181,7 +181,9 @@ check "second run affects 0 rows" "$got" 0
 # Interrupt with SIGINT between chunks, then run again to finish.
 reset_tables
 sql "UPDATE foo_expected SET status = 9 WHERE status = 1"
-chunker --template="$WORK/template.sql" --chunk=5000 --sleep=0.3 > "$WORK/out.log" 2>&1 &
+# exec, so $! is the binary and not a subshell, which ignores SIGINT.
+(exec "$BIN" --host="$MYSQL_HOST" --port="$MYSQL_PORT" --user="$MYSQL_USER" --schema="$SCHEMA" \
+	--table=foo --key=id --template="$WORK/template.sql" --chunk=5000 --sleep=0.3 > "$WORK/out.log" 2>&1) &
 pid=$!
 sleep 3
 kill -INT "$pid"
