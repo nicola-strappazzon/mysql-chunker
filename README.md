@@ -4,10 +4,16 @@ MySQL Tool to modify big lot of data on table without blocking. The secret is mo
 
 ## Install
 
+With Homebrew:
+
+```
+brew install nicola-strappazzon/tap/mysql-chunker
+```
+
 Requires Go 1.26 or later:
 
 ```
-go install github.com/debeando/mysql-chunker@latest
+go install github.com/nicola-strappazzon/mysql-chunker@latest
 ```
 
 Or build it from a clone:
@@ -112,6 +118,27 @@ skipped without one. Each test creates its own schema and drops it at the end:
 ```
 MYSQL_TEST_DSN='root:admin@tcp(127.0.0.1:3306)/' go test -race ./...
 ```
+
+With [Task](https://taskfile.dev): `task build` and `task tests`.
+
+CI (`.github/workflows/test.yaml`) runs on every push: deadcode, gofmt, go vet,
+build and the tests against a MySQL 8.4 service.
+
+## Release
+
+Push a tag `v*` and `.github/workflows/release.yml` runs GoReleaser: binaries
+for Linux and macOS (amd64, arm64), `tar.gz` archives and checksums on the
+GitHub release, and the cask in `nicola-strappazzon/homebrew-tap`. The version shown in `--help` comes from the tag.
+
+```
+git tag v0.5.0
+git push origin v0.5.0
+```
+
+The workflow needs the `Release` environment with a `GH_TOKEN` secret that
+can write to this repo and to `nicola-strappazzon/homebrew-tap`.
+
+Try it locally with `goreleaser release --snapshot --clean`.
 
 Code layout:
 

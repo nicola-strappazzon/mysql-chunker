@@ -7,7 +7,8 @@ import (
 	"io"
 )
 
-const version = "0.4.0"
+// version is set at build time by GoReleaser with -ldflags "-X main.version=...".
+var version = "0.4.0"
 
 const usageText = `
 MySQL Chunker

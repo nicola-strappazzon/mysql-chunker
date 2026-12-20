@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/debeando/mysql-chunker/internal/logger"
+	"github.com/nicola-strappazzon/mysql-chunker/internal/logger"
 )
 
 // Executor runs one statement and returns the rows it affected (matched), or

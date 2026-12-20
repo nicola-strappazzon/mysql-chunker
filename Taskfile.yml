@@ -1,0 +1,31 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Show help
+    cmds:
+      - task --list
+
+  deps:
+    desc: Download dependencies
+    cmds:
+      - go mod tidy
+      - go mod download
+
+  build:
+    desc: Build binary
+    deps: [deps]
+    env:
+      CGO_ENABLED: "0"
+    sources:
+      - ./**/*.go
+    generates:
+      - mysql-chunker
+    cmds:
+      - go build -ldflags "-s -w" -o mysql-chunker .
+
+  tests:
+    desc: Run tests
+    deps: [build]
+    cmds:
+      - go test -v ./...

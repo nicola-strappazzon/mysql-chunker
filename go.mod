@@ -1,4 +1,4 @@
-module github.com/debeando/mysql-chunker
+module github.com/nicola-strappazzon/mysql-chunker
 
 go 1.26.0
 

@@ -16,9 +16,9 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/debeando/mysql-chunker/internal/chunker"
-	"github.com/debeando/mysql-chunker/internal/logger"
-	"github.com/debeando/mysql-chunker/internal/mysql"
+	"github.com/nicola-strappazzon/mysql-chunker/internal/chunker"
+	"github.com/nicola-strappazzon/mysql-chunker/internal/logger"
+	"github.com/nicola-strappazzon/mysql-chunker/internal/mysql"
 )
 
 func main() {
