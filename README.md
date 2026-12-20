@@ -124,6 +124,19 @@ With [Task](https://taskfile.dev): `task build` and `task tests`.
 CI (`.github/workflows/test.yaml`) runs on every push: deadcode, gofmt, go vet,
 build and the tests against a MySQL 8.4 service.
 
+### End-to-end
+
+`e2e/run.sh` runs the real binary against MySQL with 500000 rows (with holes
+in the ids) and checks each scenario against the same change made in one
+statement, without chunks: same rows at the end and same rows affected.
+It covers range and file modes, odd chunk sizes, `--start`/`--end`, `DELETE`,
+`SELECT` counts, `--dry-run`, a second run, Ctrl+C and resume, and an empty
+table. CI runs it on every push; locally:
+
+```
+MYSQL_PWD=admin task e2e
+```
+
 ## Release
 
 Push a tag `v*` and `.github/workflows/release.yml` runs GoReleaser: binaries
