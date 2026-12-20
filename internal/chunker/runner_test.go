@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/debeando/mysql-chunker/internal/logger"
+	"github.com/nicola-strappazzon/mysql-chunker/internal/logger"
 )
 
 // fakeExec returns rows[i] for the i-th statement and records them.

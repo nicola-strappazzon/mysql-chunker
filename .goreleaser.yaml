@@ -1,0 +1,55 @@
+version: 2
+
+project_name: mysql-chunker
+
+before:
+  hooks:
+    - go mod tidy
+
+release:
+  prerelease: false
+
+builds:
+  - id: mysql-chunker
+    main: .
+    binary: mysql-chunker
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+homebrew_casks:
+  - name: mysql-chunker
+    binaries:
+      - mysql-chunker
+    repository:
+      owner: nicola-strappazzon
+      name: homebrew-tap
+      token: "{{ .Env.GITHUB_TOKEN }}"
+    homepage: https://github.com/nicola-strappazzon/mysql-chunker
+    description: "MySQL tool to modify a lot of rows of a table without blocking it, by chunks."
+
+archives:
+  - formats: tar.gz
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.sha256"
+
+snapshot:
+  version_template: "{{ .Tag }}-next"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
