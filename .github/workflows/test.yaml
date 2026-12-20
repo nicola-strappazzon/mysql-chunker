@@ -42,3 +42,35 @@ jobs:
         env:
           MYSQL_TEST_DSN: root:admin@tcp(127.0.0.1:3306)/
         run: go test -v -race ./...
+
+  e2e:
+    name: End-to-end against MySQL with real data
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: admin
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -padmin"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build
+        run: go build -o mysql-chunker .
+
+      - name: End-to-end
+        env:
+          MYSQL_PWD: admin
+          ROWS: "500000"
+        run: ./e2e/run.sh
