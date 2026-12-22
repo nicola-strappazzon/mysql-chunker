@@ -178,3 +178,11 @@ Code layout:
 - `internal/chunker`: chunk plan, IDs file, SQL template and the loop. No MySQL.
 - `internal/logger`: log lines.
 - `internal/mysql`: MySQL executor.
+
+## Release validation
+
+The [Release Check workflow](.github/workflows/release-check.yml) validates the
+GoReleaser configuration, builds a snapshot, and installs its generated cask in a
+temporary Homebrew prefix on macOS. It checks that quarantine is removed and the
+CLI starts successfully, without publishing a release or changing existing
+Homebrew installations.
