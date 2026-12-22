@@ -30,6 +30,12 @@ homebrew_casks:
   - name: mysql-chunker
     binaries:
       - mysql-chunker
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/mysql-chunker"]
+          end
     repository:
       owner: nicola-strappazzon
       name: homebrew-tap

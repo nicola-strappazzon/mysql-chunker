@@ -10,6 +10,9 @@ With Homebrew:
 brew install nicola-strappazzon/tap/mysql-chunker
 ```
 
+The Homebrew cask automatically removes the macOS quarantine attribute from the
+installed binary. No manual `xattr` command is needed. This applies only on macOS.
+
 Requires Go 1.26 or later:
 
 ```
