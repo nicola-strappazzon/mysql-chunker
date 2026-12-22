@@ -1,5 +1,8 @@
 # mysql-chunker
 
+[![Test](https://github.com/nicola-strappazzon/mysql-chunker/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/nicola-strappazzon/mysql-chunker/actions/workflows/test.yaml)
+[![Latest Release](https://img.shields.io/github/release/nicola-strappazzon/mysql-chunker)](https://github.com/nicola-strappazzon/mysql-chunker/releases)
+
 MySQL Tool to modify big lot of data on table without blocking. The secret is modify by chunks and wait between chunks.
 
 ## Install
