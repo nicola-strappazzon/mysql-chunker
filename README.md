@@ -1,24 +1,43 @@
 # mysql-chunker
 
+[![Test](https://github.com/nicola-strappazzon/mysql-chunker/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/nicola-strappazzon/mysql-chunker/actions/workflows/test.yaml)
+[![Latest Release](https://img.shields.io/github/release/nicola-strappazzon/mysql-chunker)](https://github.com/nicola-strappazzon/mysql-chunker/releases)
+
 MySQL Tool to modify big lot of data on table without blocking. The secret is modify by chunks and wait between chunks.
 
-## Install
+## Installation
 
-With Homebrew:
+### macOS
 
-```
+Using [Homebrew](https://brew.sh/):
+
+```bash
 brew install nicola-strappazzon/tap/mysql-chunker
 ```
 
+The Homebrew cask automatically removes the macOS quarantine attribute from the
+installed binary. No manual `xattr` command is needed. This applies only on macOS.
+
+### Linux
+
+```bash
+curl -sL https://github.com/nicola-strappazzon/mysql-chunker/releases/latest/download/mysql-chunker_linux_amd64.tar.gz | tar -xz
+sudo mv mysql-chunker /usr/local/bin/mysql-chunker
+```
+
+For ARM, replace `amd64` with `arm64`.
+
+### From source
+
 Requires Go 1.26 or later:
 
-```
+```bash
 go install github.com/nicola-strappazzon/mysql-chunker@latest
 ```
 
 Or build it from a clone:
 
-```
+```bash
 go build -o mysql-chunker .
 ```
 
