@@ -20,6 +20,14 @@ installed binary. No manual `xattr` command is needed. This applies only on macO
 
 ### Linux
 
+Install and activate [mise](https://mise.jdx.dev/getting-started), then run:
+
+```bash
+mise use -g github:nicola-strappazzon/mysql-chunker@latest
+```
+
+#### Manual installation
+
 ```bash
 curl -sL https://github.com/nicola-strappazzon/mysql-chunker/releases/latest/download/mysql-chunker_linux_amd64.tar.gz | tar -xz
 sudo mv mysql-chunker /usr/local/bin/mysql-chunker
